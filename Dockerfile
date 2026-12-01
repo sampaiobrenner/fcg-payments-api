@@ -11,7 +11,7 @@ RUN dotnet restore src/Fcg.Payments.WebApi/Fcg.Payments.WebApi.csproj
 COPY src/ src/
 RUN dotnet publish src/Fcg.Payments.WebApi/Fcg.Payments.WebApi.csproj -c Release -o /app/publish --no-restore /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
