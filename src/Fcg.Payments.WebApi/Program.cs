@@ -6,6 +6,8 @@ using Fcg.Payments.WebApi;
 using Fcg.Payments.WebApi._Shared.Database;
 using Fcg.Payments.WebApi._Shared.Endpoints;
 using Fcg.Payments.WebApi._Shared.HealthChecks;
+using Fcg.Payments.WebApi._Shared.Observability;
+using Prometheus;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -23,6 +25,7 @@ var app = builder.Build();
 
 await app.ApplyMigrationsAsync(app.Lifetime.ApplicationStopping);
 
+app.UseRequestMetrics();
 app.UseSerilogRequestLogging();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
@@ -32,6 +35,7 @@ app.UseAuthorization();
 app.MapOpenApi();
 app.MapScalarApiReference();
 app.MapHealthEndpoints();
+app.MapMetrics();
 app.MapEndpoints();
 
 await app.RunAsync();

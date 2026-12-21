@@ -24,4 +24,15 @@ public class HealthEndpointsTests : IClassFixture<PaymentsWebApplicationFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
     }
+
+    [Fact]
+    public async Task Metrics_DeveExporRequisicoesPorStatusCode_NoFormatoPrometheus()
+    {
+        await _client.GetAsync("/openapi/v1.json");
+
+        var metrics = await _client.GetStringAsync("/metrics");
+
+        metrics.Should().MatchRegex("http_request_duration_seconds_count\\{code=\"200\"");
+        metrics.Should().Contain("http_requests_received_total");
+    }
 }
