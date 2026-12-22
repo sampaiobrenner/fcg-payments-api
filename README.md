@@ -45,7 +45,7 @@ Parte da plataforma **FIAP Cloud Games (FCG) - Fase 2**. Os contratos de integra
 
 ## Stack
 
-.NET 10 · Minimal API · MediatR 12 · FluentValidation · EF Core 10 + PostgreSQL · MassTransit 8 + RabbitMQ (EF Core Outbox/Inbox) · JWT · Serilog · OpenAPI + Scalar · xUnit.
+.NET 10 · Minimal API · MediatR 12 · FluentValidation · EF Core 10 + PostgreSQL · MassTransit 8 + RabbitMQ (EF Core Outbox/Inbox) · JWT · Serilog · prometheus-net · OpenAPI + Scalar · xUnit.
 
 ## Arquitetura
 
@@ -103,6 +103,7 @@ dotnet run --project src/Fcg.Payments.WebApi
 - API: http://localhost:5103
 - Documentacao (Scalar): http://localhost:5103/scalar/v1
 - Health: `/health/live` e `/health/ready`
+- Metricas (Prometheus): `/metrics` - latencia (`http_request_duration_seconds`) e contagem por status code (`http_requests_received_total`)
 
 Para testar sem a UsersAPI, gere um JWT HS256 com a chave de desenvolvimento (`Jwt__Key` do `appsettings.Development.json`), `iss=fcg-users-api`, `aud=fcg` e as claims `sub`, `email`, `name` e `role` (ver `test/Fcg.Payments.IntegrationTests/_Fixtures/TestJwtFactory.cs`).
 
